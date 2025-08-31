@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cuidados com a Natureza</title>
+  <meta name="description" content="Dicas práticas, ferramentas e recursos para cuidar da natureza no dia a dia. Reciclagem, economia de água, energia e muito mais." />
+  <meta name="theme-color" content="#0e7c7b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230e7c7b' d='M32 6C18 6 6 18 6 32s12 26 26 26 26-12 26-26S46 6 32 6zm0 6c5 7 9 14 9 20 0 7-4 13-9 13s-9-6-9-13c0-6 4-13 9-20z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f7faf9;
+      --surface: #ffffff;
+      --text: #1b2a2a;
+      --muted: #5e7777;
+      --brand: #0e7c7b;
+      --brand-2: #17a398;
+      --accent: #8cd867;
+      --danger: #e63946;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 16px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1414;
+      --surface: #0f1b1b;
+      --text: #e7f1ef;
+      --muted: #99b2b2;
+      --brand: #17a398;
+      --brand-2: #0e7c7b;
+      --accent: #9ee37d;
+      --shadow: 0 10px 30px rgba(0,0,0,.5);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      background: var(--bg); color: var(--text);
+      line-height: 1.6;
+    }
+    .container { width: min(1100px, 92%); margin-inline: auto; }
+    /* Header */
+    .skip-link { position: absolute; left: -999px; top: auto; }
+    .skip-link:focus { left: 1rem; top: 1rem; background: var(--brand); color: #fff; padding: .5rem .75rem; border-radius: 8px; z-index: 1000; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(140%) blur(8px);
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--muted) 20%, transparent);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; }
+    .brand { display: flex; gap: .6rem; align-items: center; font-weight: 800; letter-spacing: .3px; }
+    .brand svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--text); padding: .5rem .75rem; border-radius: 999px; }
+    .nav-links a:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+    .group { display: flex; align-items: center; gap: .5rem; }
+    .btn { border: 0; background: var(--brand); color: #fff; padding: .55rem .9rem; border-radius: 999px; box-shadow: var(--shadow); cursor: pointer; font-weight: 600; }
+    .btn.secondary { background: var(--surface); color: var(--text); border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); }
+    .btn:active { transform: translateY(1px); }
+
+    /* Hero */
+    .hero { position: relative; padding: 6rem 0 3rem; overflow: clip; }
+    .hero .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; }
+    @media (max-width: 900px) { .hero .grid { grid-template-columns: 1fr; padding-top: 1rem; }}
+    .kicker { color: var(--brand); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; margin: .3rem 0 1rem; }
+    .lead { font-size: clamp(1rem, 2.5vw, 1.2rem); color: var(--muted); }
+    .cta { display: flex; gap: .75rem; margin-top: 1.2rem; }
+    .hero-art { position: relative; aspect-ratio: 4/3; border-radius: var(--radius); background: radial-gradient(110% 100% at 0% 0%, color-mix(in srgb, var(--brand) 8%, transparent), transparent),
+      linear-gradient(180deg, color-mix(in srgb, var(--brand) 8%, transparent), transparent 60%), var(--surface);
+      box-shadow: var(--shadow); overflow: hidden; }
+    .leaf { position: absolute; inset: 0; opacity: .9; transform: scale(1.1); animation: float 9s ease-in-out infinite; }
+    @keyframes float { 0%,100%{ transform: translateY(0) scale(1.1);} 50%{ transform: translateY(-8px) scale(1.12);} }
+
+    /* Sections */
+    section { padding: 3.5rem 0; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 1.2rem; }
+    .sub { color: var(--muted); margin-bottom: 2rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 900px){ .cards { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px){ .cards { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+    .card h3 { margin: .4rem 0 .5rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    /* Guide */
+    .guide { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1.2rem; align-items: start; }
+    @media (max-width: 900px){ .guide { grid-template-columns: 1fr; } }
+    .list { display: grid; gap: .6rem; }
+    .list li { background: var(--surface); border: 1px dashed color-mix(in srgb, var(--brand) 30%, transparent); padding: .8rem 1rem; border-radius: 12px; }
+
+    /* Quiz & Calculator */
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 900px){ .tools { grid-template-columns: 1fr; } }
+    .tool { background: var(--surface); border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+    .tool label { display: block; font-weight: 600; margin: .5rem 0 .25rem; }
+    .tool input[type="number"], .tool select, .tool input[type="email"] {
+      width: 100%; padding: .6rem .7rem; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent); background: var(--bg); color: var(--text);
+    }
+    .result { margin-top: .6rem; font-weight: 700; }
+
+    /* Accordion */
+    details { background: var(--surface); border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent); border-radius: 12px; padding: .8rem 1rem; box-shadow: var(--shadow); }
+    details + details { margin-top: .6rem; }
+    summary { cursor: pointer; font-weight: 700; }
+
+    /* Footer */
+    footer { background: var(--surface); border-top: 1px solid color-mix(in srgb, var(--brand) 20%, transparent); margin-top: 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; padding: 2rem 0; }
+    @media (max-width: 900px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px){ .footer-grid { grid-template-columns: 1fr; } }
+    .tiny { font-size: .9rem; color: var(--muted); }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(10px); transition: .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Back to top */
+    .to-top {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 60; opacity: 0; pointer-events: none;
+      transition: .25s ease; transform: translateY(8px);
+    }
+    .to-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header>
+    <div class="container">
+      <nav aria-label="principal">
+        <div class="brand" aria-label="Cuidados com a Natureza">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 4C16.5 4 4 16.5 4 32s12.5 28 28 28 28-12.5 28-28S47.5 4 32 4Zm0 6c5.8 8.6 9.4 16.7 9.4 23.7 0 8.2-4.6 14.8-9.4 14.8S22.6 41.9 22.6 33.7C22.6 26.7 26.2 18.6 32 10Z"/></svg>
+          <span>Natureza Viva</span>
+        </div>
+        <div class="nav-links">
+          <a href="#por-que">Por quê?</a>
+          <a href="#acoes">Ações</a>
+          <a href="#guia">Guia</a>
+          <a href="#ferramentas">Ferramentas</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="group">
+          <button id="tema" class="btn secondary" aria-pressed="false" aria-label="Alternar tema">🌙 Tema</button>
+          <a class="btn" href="#newsletter">Assinar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container grid">
+        <div>
+          <p class="kicker">Cuidar hoje para viver melhor amanhã</p>
+          <h1>Pequenas atitudes, <br/>grandes impactos no planeta 🌎</h1>
+          <p class="lead">Um guia prático com ações diárias, dicas de reciclagem, calculadora de pegada e um quiz rápido para começar agora.</p>
+          <div class="cta">
+            <a class="btn" href="#acoes">Ver ações simples</a>
+            <a class="btn secondary" href="#ferramentas">Usar ferramentas</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <!-- Folhas decorativas -->
+          <svg class="leaf" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0%" stop-color="var(--brand)"/>
+                <stop offset="100%" stop-color="var(--brand-2)"/>
+              </linearGradient>
+            </defs>
+            <g opacity=".25">
+              <ellipse cx="420" cy="120" rx="160" ry="60" fill="url(#g)"/>
+              <ellipse cx="220" cy="300" rx="180" ry="70" fill="url(#g)"/>
+            </g>
+            <g fill="url(#g)">
+              <path d="M140 260c80-50 140-30 180 20-40 20-120 60-200 30 0 0 0-30 20-50z"/>
+              <path d="M420 100c60 10 90 40 110 70-60 30-130 20-170-20 10-20 30-40 60-50z"/>
+              <circle cx="320" cy="200" r="6" fill="var(--accent)"/>
+              <circle cx="360" cy="230" r="6" fill="var(--accent)"/>
+              <circle cx="380" cy="180" r="6" fill="var(--accent)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Por que -->
+    <section id="por-que" class="reveal">
+      <div class="container">
+        <h2>Por que cuidar da natureza?</h2>
+        <p class="sub">Porque a nossa saúde, economia e bem‑estar dependem de ecossistemas equilibrados. Conservar hoje evita perdas futuras e cria cidades mais resilientes.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Água</h3>
+            <p>Preservar nascentes e reduzir o consumo garante abastecimento mesmo em períodos de seca.</p>
+          </article>
+          <article class="card">
+            <h3>Clima</h3>
+            <p>Economizar energia e refletir sobre o transporte reduz emissões e melhora a qualidade do ar.</p>
+          </article>
+          <article class="card">
+            <h3>Biodiversidade</h3>
+            <p>Plantar nativas e proteger áreas verdes mantém polinizadores e serviços ambientais essenciais.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ações -->
+    <section id="acoes" class="reveal">
+      <div class="container">
+        <h2>Ações diárias que fazem diferença</h2>
+        <p class="sub">Comece com o que está ao seu alcance e aumente o nível aos poucos.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Economia de água</h3>
+            <p>Banhos mais curtos, reúso de água da máquina e conserto de vazamentos.</p>
+          </article>
+          <article class="card">
+            <h3>Energia consciente</h3>
+            <p>Troque lâmpadas por LED, desligue stand‑by e aproveite a luz natural.</p>
+          </article>
+          <article class="card">
+            <h3>Resíduos</h3>
+            <p>Separe recicláveis, evite descartáveis e composte restos orgânicos.</p>
+          </article>
+          <article class="card">
+            <h3>Transporte</h3>
+            <p>Priorize caminhada, bike ou transporte coletivo quando possível.</p>
+          </article>
+          <article class="card">
+            <h3>Verde urbano</h3>
+            <p>Plante árvores nativas, crie jardins de chuva e proteja áreas verdes.</p>
+          </article>
+          <article class="card">
+            <h3>Consumo</h3>
+            <p>Compre de produtores locais, escolha embalagens retornáveis e conserte antes de trocar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guia de reciclagem -->
+    <section id="guia" class="reveal">
+      <div class="container guide">
+        <div>
+          <h2>Guia rápido de reciclagem</h2>
+          <p class="sub">Lave, seque e achate quando puder. Nunca recicle sujo: óleo e gordura contaminam o processo.</p>
+          <ul class="list" aria-label="Materiais e orientações">
+            <li><strong>Papel:</strong> jornais, caixas, cadernos sem espiral. <em>Evite:</em> papel higiênico, guardanapo sujo.</li>
+            <li><strong>Plástico:</strong> garrafas, potes, sacos limpos. <em>Evite:</em> isopor sujo, embalagens engorduradas.</li>
+            <li><strong>Metal:</strong> latas, alumínio, panelas. <em>Evite:</em> latas com tinta/solvente.</li>
+            <li><strong>Vidro:</strong> garrafas e potes inteiros. <em>Evite:</em> lâmpadas, espelhos e cerâmica (destino próprio).</li>
+            <li><strong>Orgânicos:</strong> cascas e restos vão para a <u>compostagem</u>.</li>
+          </ul>
+        </div>
+        <aside>
+          <div class="card">
+            <h3>Pontos de coleta perto de você</h3>
+            <p class="tiny">Procure "ecoponto + sua cidade" ou consulte o site da prefeitura para rotas de coleta seletiva.</p>
+            <p class="tiny">Dica: farmácias e mercados costumam receber pilhas e eletrônicos pequenos.</p>
+          </div>
+          <div class="card" id="dica-dia" aria-live="polite">
+            <h3>💡 Dica do dia</h3>
+            <p class="tiny">Carregando…</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Ferramentas -->
+    <section id="ferramentas" class="reveal">
+      <div class="container">
+        <h2>Ferramentas</h2>
+        <p class="sub">Teste seus conhecimentos e estime sua pegada para definir seus próximos passos.</p>
+        <div class="tools">
+          <!-- Quiz -->
+          <div class="tool" role="region" aria-labelledby="quiz-title">
+            <h3 id="quiz-title">Quiz relâmpago ♻️</h3>
+            <form id="quiz">
+              <label for="q1">1) Qual é a melhor forma de descartar óleo de cozinha?</label>
+              <select id="q1" required>
+                <option value="">Selecione…</option>
+                <option>Na pia com água quente</option>
+                <option>Em garrafa fechada para reciclagem</option>
+                <option>No vaso sanitário</option>
+              </select>
+              <label for="q2">2) Qual aparelho consome mais energia?</label>
+              <select id="q2" required>
+                <option value="">Selecione…</option>
+                <option>Carregador de celular sem uso</option>
+                <option>Chuveiro elétrico</option>
+                <option>Lâmpada LED</option>
+              </select>
+              <label for="q3">3) Qual é um benefício das áreas verdes urbanas?</label>
+              <select id="q3" required>
+                <option value="">Selecione…</option>
+                <option>Aumentar ilhas de calor</option>
+                <option>Reduzir enchentes e melhorar o ar</option>
+                <option>Consumir mais água tratada</option>
+              </select>
+              <div class="cta">
+                <button class="btn" type="submit">Ver resultado</button>
+                <button class="btn secondary" type="reset">Limpar</button>
+              </div>
+              <div id="quiz-resultado" class="result" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Calculadora -->
+          <div class="tool" role="region" aria-labelledby="calc-title">
+            <h3 id="calc-title">Calculadora simples de pegada 🌱</h3>
+            <label for="kwh">Consumo mensal de energia (kWh)</label>
+            <input id="kwh" type="number" min="0" step="1" placeholder="Ex: 180" />
+            <label for="carro">Uso de carro por semana</label>
+            <select id="carro">
+              <option value="0">Não uso</option>
+              <option value="1">Pouco (até 50 km)</option>
+              <option value="2">Médio (50–150 km)</option>
+              <option value="3">Alto (150 km+)</option>
+            </select>
+            <label for="carne">Consumo de carne na semana</label>
+            <select id="carne">
+              <option value="0">Sem carne</option>
+              <option value="1">1–3 refeições</option>
+              <option value="2">4–7 refeições</option>
+              <option value="3">Diariamente</option>
+            </select>
+            <label for="voo">Voos no último ano</label>
+            <select id="voo">
+              <option value="0">Nenhum</option>
+              <option value="1">1–2</option>
+              <option value="2">3–5</option>
+              <option value="3">6+ </option>
+            </select>
+            <div class="cta">
+              <button class="btn" id="calcular">Calcular</button>
+              <button class="btn secondary" id="salvar">Salvar</button>
+            </div>
+            <div id="calc-resultado" class="result" aria-live="polite">Preencha os dados para estimar.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="reveal">
+      <div class="container">
+        <h2>Perguntas frequentes</h2>
+        <details>
+          <summary>Reciclar ou reduzir: o que vem primeiro?</summary>
+          <p>Reduzir e reutilizar vêm antes. Reciclar é essencial, mas evitar o resíduo é ainda melhor.</p>
+        </details>
+        <details>
+          <summary>Posso compostar em apartamento?</summary>
+          <p>Sim! Há composteiras domésticas com minhocário e opções elétricas compactas.</p>
+        </details>
+        <details>
+          <summary>Como incentivar a vizinhança?</summary>
+          <p>Organize mutirões de limpeza, trocas de mudas e grupos de reaproveitamento.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="reveal">
+      <div class="container">
+        <h2>Receba novas dicas</h2>
+        <form id="form-news" class="tool" style="max-width:600px">
+          <label for="email">Seu e‑mail</label>
+          <input id="email" type="email" placeholder="voce@exemplo.com" required />
+          <div class="cta">
+            <button class="btn" type="submit">Quero receber</button>
+            <label style="display:flex;align-items:center;gap:.5rem"><input id="lgpd" type="checkbox" required/> Aceito receber mensagens.</label>
+          </div>
+          <p id="news-ok" class="result" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>Natureza Viva</h3>
+        <p class="tiny">Conteúdo educativo aberto. Compartilhe e adapte com crédito. 💚</p>
+      </div>
+      <div>
+        <h4>Seções</h4>
+        <ul class="tiny">
+          <li><a href="#por-que">Por quê?</a></li>
+          <li><a href="#acoes">Ações</a></li>
+          <li><a href="#guia">Guia</a></li>
+          <li><a href="#ferramentas">Ferramentas</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="card" style="margin-top:.6rem">
+          <h4>Créditos do projeto</h4>
+          <p class="tiny"><strong>Escola:</strong> E.E Geraldina Ana Gomes</p>
+          <p class="tiny"><strong>Participantes:</strong> Davi C, Vitor G, Victor P, Geraldo P, Lucas S e  Melissa R</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="btn to-top" id="toTop" aria-label="Voltar ao topo">▲</button>
+
+  <script>
+    // ===== Tema (salva preferência) =====
+    const btnTema = document.getElementById('tema');
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme) document.documentElement.setAttribute('data-theme', storedTheme);
+    const setTheme = (t) => { document.documentElement.setAttribute('data-theme', t); localStorage.setItem('theme', t); };
+    btnTema.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      btnTema.setAttribute('aria-pressed', String(next === 'dark'));
+    });
+
+    // ===== Dica do dia (aleatória) =====
+    const dicas = [
+      'Leve sua garrafinha reutilizável para evitar plásticos.',
+      'Desligue o chuveiro enquanto se ensaboa: economia real.',
+      'Prefira compras a granel e leve seus potes.',
+      'Troque o carro por caminhada ou bike em trajetos curtos.',
+      'Transforme restos orgânicos em adubo com uma composteira.',
+      'Plante espécies nativas: mais vida para polinizadores.',
+    ];
+    const dicaDia = document.querySelector('#dica-dia p');
+    dicaDia.textContent = dicas[Math.floor(Math.random() * dicas.length)];
+
+    // ===== Reveal on scroll =====
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ===== Back to top =====
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => { window.scrollY > 600 ? toTop.classList.add('show') : toTop.classList.remove('show'); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ===== Quiz =====
+    const quiz = document.getElementById('quiz');
+    const quizResultado = document.getElementById('quiz-resultado');
+    quiz.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const r1 = document.getElementById('q1').value === 'Em garrafa fechada para reciclagem';
+      const r2 = document.getElementById('q2').value === 'Chuveiro elétrico';
+      const r3 = document.getElementById('q3').value === 'Reduzir enchentes e melhorar o ar';
+      const score = [r1, r2, r3].filter(Boolean).length;
+      quizResultado.textContent = `Você acertou ${score}/3 ${score === 3 ? '✨ Excelente!' : score === 0 ? '— bora tentar de novo?' : '— muito bom!'} `;
+    });
+
+    // ===== Calculadora simples =====
+    const peso = { carro: [0, 2, 4, 7], carne: [0, 2, 4, 6], voo: [0, 3, 7, 12] };
+    const calc = () => {
+      const kwh = Number(document.getElementById('kwh').value || 0);
+      const carro = Number(document.getElementById('carro').value);
+      const carne = Number(document.getElementById('carne').value);
+      const voo = Number(document.getElementById('voo').value);
+      // Modelo super simples (apenas para fins educativos)
+      const indice = Math.round((kwh/50) + peso.carro[carro] + peso.carne[carne] + peso.voo[voo]);
+      let faixa = 'baixa'; if (indice > 20) faixa = 'alta'; else if (indice > 10) faixa = 'média';
+      return { indice, faixa };
+    };
+    const calcResultado = document.getElementById('calc-resultado');
+    document.getElementById('calcular').addEventListener('click', () => {
+      const { indice, faixa } = calc();
+      calcResultado.textContent = `Sua pegada estimada é ${indice} (ex.: ${faixa}). Tente reduzir consumo de energia e priorizar transporte ativo.`;
+    });
+
+    // Salvar preferências da calculadora
+    document.getElementById('salvar').addEventListener('click', () => {
+      const data = {
+        kwh: document.getElementById('kwh').value,
+        carro: document.getElementById('carro').value,
+        carne: document.getElementById('carne').value,
+        voo: document.getElementById('voo').value,
+      };
+      localStorage.setItem('calcNatureza', JSON.stringify(data));
+      calcResultado.textContent = 'Preferências salvas!';
+    });
+    // Restaurar
+    const saved = localStorage.getItem('calcNatureza');
+    if (saved) {
+      const v = JSON.parse(saved);
+      if (v.kwh) document.getElementById('kwh').value = v.kwh;
+      if (v.carro) document.getElementById('carro').value = v.carro;
+      if (v.carne) document.getElementById('carne').value = v.carne;
+      if (v.voo) document.getElementById('voo').value = v.voo;
+    }
+
+    // ===== Newsletter (demo) =====
+    document.getElementById('form-news').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const ok = /.+@.+\..+/.test(email) && document.getElementById('lgpd').checked;
+      document.getElementById('news-ok').textContent = ok ? 'Obrigado! Você receberá novidades sustentáveis. ✉️' : 'Verifique o e‑mail e aceite o recebimento.';
+    });
+  </script>
+</body>
+</html>
